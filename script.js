@@ -52,7 +52,7 @@ function showProducts() {
 
     const visibleProducts = allProducts.slice(0, visibleCount);
 
-    visibleProducts.forEach(function(product) {
+    visibleProducts.forEach(function (product) {
         const card = document.createElement("div");
         card.className = "product-card";
 
@@ -96,7 +96,7 @@ function updateLoadMoreButton() {
 
         document.querySelector(".products").appendChild(button);
 
-        button.addEventListener("click", function() {
+        button.addEventListener("click", function () {
             visibleCount += 6;
             showProducts();
         });
@@ -153,7 +153,7 @@ function showDashboard(isLoggedIn) {
 
 
 if (loginForm) {
-    loginForm.addEventListener("submit", async function(event) {
+    loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         loginMessage.textContent = "მიმდინარეობს შესვლა...";
@@ -201,7 +201,7 @@ checkLogin();
 const logoutButton = document.getElementById("adminLogout");
 
 if (logoutButton) {
-    logoutButton.addEventListener("click", async function() {
+    logoutButton.addEventListener("click", async function () {
         const { error } = await supabaseClient.auth.signOut();
 
         if (error) {
@@ -224,7 +224,7 @@ const productMessage = document.getElementById("productMessage");
 
 
 if (productForm) {
-    productForm.addEventListener("submit", async function(event) {
+    productForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const name = document.getElementById("productName").value.trim();
@@ -350,7 +350,7 @@ async function loadAdminProducts() {
 
     list.innerHTML = "";
 
-    data.forEach(function(product) {
+    data.forEach(function (product) {
         const card = document.createElement("div");
         card.className = "admin-product-card";
 
@@ -367,7 +367,7 @@ async function loadAdminProducts() {
         const editButton = document.createElement("button");
         editButton.textContent = "რედაქტირება";
 
-        editButton.addEventListener("click", function() {
+        editButton.addEventListener("click", function () {
             editingProductId = product.id;
 
             document.getElementById("productName").value = product.name;
@@ -387,7 +387,7 @@ async function loadAdminProducts() {
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "წაშლა";
 
-        deleteButton.addEventListener("click", async function() {
+        deleteButton.addEventListener("click", async function () {
             if (!confirm("ნამდვილად გინდა პროდუქტის წაშლა?")) return;
 
             const { error } = await supabaseClient
@@ -417,3 +417,15 @@ async function loadAdminProducts() {
 // =========================
 
 loadProducts();
+const header = document.querySelector(".header");
+const contactSection = document.querySelector(".contact");
+
+const headerObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        header.classList.toggle("hide-header", entry.isIntersecting);
+    });
+}, {
+    threshold: 0.2
+});
+
+headerObserver.observe(contactSection);

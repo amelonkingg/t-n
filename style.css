@@ -1337,6 +1337,7 @@ section {
         list-style: none;
     }
 }
+
 #loadMoreBtn {
     display: block;
     margin: 45px auto 0;
@@ -1355,10 +1356,11 @@ section {
     border-color: #51202c;
     transform: translateY(-3px);
 }
+
 .header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.header.hide-header {
+    transform: translateY(-100%);
 }
