@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T&N Flowers | ყვავილების მაღაზია</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">T&N <span>Flowers</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">მთავარი</a></li>
+                <li><a href="#products">კოლექცია</a></li>
+                <li><a href="#about">ჩვენ შესახებ</a></li>
+                <li><a href="#contact">კონტაქტი</a></li>
+                <li>
+                    <a href="https://wolt.com/ka/geo/tbilisi/venue/t-n-flowers" target="_blank"
+                        rel="noopener noreferrer">
+                        Wolt
+                    </a>
+                </li>
+            </ul>
+
+            <a href="#products" class="nav-button">კოლექციის ნახვა</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">T&N FLOWERS — FLORAL STUDIO</p>
+
+            <h1>
+                ყვავილები,<br>
+                რომლებიც <span>გრძნობებს</span><br>
+                გამოხატავენ.
+            </h1>
+
+            <p class="hero-description">
+                განსაკუთრებული თაიგულები განსაკუთრებული მომენტებისთვის.
+                აღმოაჩინეთ ყვავილების ჩვენი კოლექცია.
+            </p>
+
+            <a href="#products" class="main-button">კოლექციის ნახვა</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/flower1.jpeg" alt="T&N Flowers bouquet">
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="section-heading">
+            <p>OUR COLLECTION</p>
+            <h2>ჩვენი თაიგულები</h2>
+            <span>შეარჩიეთ თქვენთვის სასურველი ყვავილები</span>
+        </div>
+
+        <div class="product-grid">
+            <!-- Products will be loaded here -->
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="images/flower2.jpeg" alt="ყვავილების კომპოზიცია">
+        </div>
+
+        <div class="about-content">
+            <p>OUR STORY</p>
+            <h2>ყვავილები ყველა განსაკუთრებული მომენტისთვის</h2>
+
+            <p>
+                T&N Flowers ქმნის ლამაზ ყვავილების კომპოზიციებს,
+                რომლებიც თქვენს მნიშვნელოვან დღეებს კიდევ უფრო
+                განსაკუთრებულს ხდის.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-heading">
+            <p>GET IN TOUCH</p>
+            <h2>დაგვიკავშირდით</h2>
+        </div>
+
+        <div class="contact-content">
+            <p>გსურთ ჩვენი თაიგულების შეძენა?</p>
+
+            <div class="contact-buttons">
+                <a href="https://wolt.com/ka/geo/tbilisi/venue/t-n-flowers" class="main-button wolt-link"
+                    target="_blank" rel="noopener noreferrer">
+                    შეუკვეთე Wolt-ზე
+                </a>
+
+                <a href="https://www.google.com/maps/place/T%26N+Flowers/@41.7041973,44.773681,17z/data=!4m6!3m5!1s0x40440d000ec1c411:0x3ce7c78b535758bd!8m2!3d41.7047641!4d44.7774644"
+                    class="main-button" target="_blank" rel="noopener noreferrer">
+                    Google Maps
+                </a>
+
+                <a href="https://www.facebook.com/profile.php?id=61580512325036" class="main-button" target="_blank"
+                    rel="noopener noreferrer">
+                    Facebook
+                </a>
+                <a href="https://wa.me/995551133029" class="main-button whatsapp-link" target="_blank"
+                    rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+            </div>
+
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps?q=41.7047641,44.7774644&output=embed" width="100%" height="350"
+                    style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#home" class="logo">T&N <span>Flowers</span></a>
+
+        <p>© 2026 T&N Flowers. ყველა უფლება დაცულია.</p>
+
+        <a href="#admin" class="admin-link">Admin</a>
+    </footer>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel" hidden>
+
+        <div class="admin-login" id="adminLogin">
+            <h2>Admin Login</h2>
+            <p>T&N Flowers Administration</p>
+
+            <form id="adminLoginForm">
+                <input type="email" id="adminEmail" placeholder="ელფოსტა" required>
+
+                <input type="password" id="adminPassword" placeholder="პაროლი" required>
+
+                <button type="submit">შესვლა</button>
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+
+        <div class="admin-dashboard" id="adminDashboard" hidden>
+
+            <div class="admin-heading">
+                <h2>მართვის პანელი</h2>
+                <button type="button" id="adminLogout">გასვლა</button>
+            </div>
+
+            <h3>ახალი პროდუქტის დამატება</h3>
+
+            <form id="productForm">
+
+                <input type="text" id="productName" placeholder="პროდუქტის სახელი" required>
+
+                <input type="number" id="productPrice" placeholder="ფასი (₾)" min="0" step="0.01" required>
+
+                <label for="productImage">პროდუქტის ფოტო</label>
+                <input type="file" id="productImage" accept="image/*" required>
+
+                <button type="submit" id="saveProduct">
+                    პროდუქტის დამატება
+                </button>
+
+                <p id="productMessage"></p>
+            </form>
+
+            <h3>პროდუქტების მართვა</h3>
+            <div id="adminProductList"></div>
+
+        </div>
+
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
