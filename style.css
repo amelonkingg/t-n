@@ -1355,3 +1355,10 @@ section {
     border-color: #51202c;
     transform: translateY(-3px);
 }
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
