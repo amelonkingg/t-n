@@ -418,19 +418,20 @@ async function loadAdminProducts() {
 
 loadProducts();
 const header = document.querySelector(".header");
-
 const contact = document.querySelector(".contact");
 const adminPanel = document.querySelector(".admin-panel");
 
-const observer = new IntersectionObserver(function(entries) {
-    const shouldHide = entries.some(function(entry) {
-        return entry.isIntersecting;
-    });
+function checkHeaderVisibility() {
+    const contactVisible = contact.getBoundingClientRect().top < window.innerHeight;
 
-    header.style.transform = shouldHide ? "translateY(-100%)" : "translateY(0)";
-}, {
-    threshold: 0.1
-});
+    const adminVisible = !adminPanel.hidden &&
+        adminPanel.getBoundingClientRect().top < window.innerHeight;
 
-observer.observe(contact);
-observer.observe(adminPanel);
+    header.style.transform =
+        contactVisible || adminVisible
+            ? "translateY(-100%)"
+            : "translateY(0)";
+}
+
+window.addEventListener("scroll", checkHeaderVisibility);
+window.addEventListener("hashchange", checkHeaderVisibility);
