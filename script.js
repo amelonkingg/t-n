@@ -418,14 +418,16 @@ async function loadAdminProducts() {
 
 loadProducts();
 const header = document.querySelector(".header");
-const contactSection = document.querySelector(".contact");
+const contact = document.querySelector(".contact");
 
-const headerObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        header.classList.toggle("hide-header", entry.isIntersecting);
-    });
+const observer = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting) {
+        header.style.transform = "translateY(-100%)";
+    } else {
+        header.style.transform = "translateY(0)";
+    }
 }, {
-    threshold: 0.2
+    threshold: 0.1
 });
 
-headerObserver.observe(contactSection);
+observer.observe(contact);
