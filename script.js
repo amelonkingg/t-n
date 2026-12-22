@@ -418,16 +418,19 @@ async function loadAdminProducts() {
 
 loadProducts();
 const header = document.querySelector(".header");
+
 const contact = document.querySelector(".contact");
+const adminPanel = document.querySelector(".admin-panel");
 
 const observer = new IntersectionObserver(function(entries) {
-    if (entries[0].isIntersecting) {
-        header.style.transform = "translateY(-100%)";
-    } else {
-        header.style.transform = "translateY(0)";
-    }
+    const shouldHide = entries.some(function(entry) {
+        return entry.isIntersecting;
+    });
+
+    header.style.transform = shouldHide ? "translateY(-100%)" : "translateY(0)";
 }, {
     threshold: 0.1
 });
 
 observer.observe(contact);
+observer.observe(adminPanel);
